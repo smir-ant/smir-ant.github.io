@@ -1,149 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>smir-ant</title>
-    <meta name="description" content="Личный сайт разработчика Смирнов Антон. Портфолио smir-ant.">
-    <link rel="icon" href="favicon.png">
-    <style>
-        :root {
-            --l: #6c95db;
-            --b: #fdfdfd;
-            --f: #222;
-            --c: #ededed;
-        }
-
-        @media(prefers-color-scheme:dark) {
-            :root {
-                --b: #181a1b;
-                --f: #eee;
-                --l: #85b0fb;
-                --c: #444;
-            }
-        }
-
-        /* dark reader */
-        html {
-            background: var(--b)
-        }
-
-        body {
-            font: 16px monospace;
-            color: var(--f)
-        }
-
-        main {
-            width: fit-content;
-            margin: 100px auto
-        }
-
-        a,
-        a:visited {
-            color: var(--l);
-            text-decoration: none
-        }
-
-        h1 {
-            font-size: 2rem;
-            text-align: center
-        }
-
-        h1 span {
-            white-space: nowrap
-        }
-
-        ul {
-            margin: 5px 0
-        }
-
-        ul li {
-            padding: 5px
-        }
-
-        .w {
-            opacity: .3
-        }
-
-        code {
-            background: var(--c);
-            color: #57C038;
-            padding: 5px 10px;
-            margin-top: 30px;
-            border-radius: 5px;
-            display: block
-        }
-
-        code::before {
-            content: "~$ ";
-            color: #9E9E9E
-        }
-
-        #e {
-            color: var(--l);
-            cursor: pointer
-        }
-    </style>
-</head>
-
-<body>
-    <main>
-        <h1><span>Smirnov Anton</span> <span>(smir-ant)</span></h1>
-        <p style="text-align:center">RU | <span id="t"></span> <span class="w">(UTC+7)</span></p>
-
-        <code>whoami</code>
-        <ul>
-            <li>Senior & Architect
-            <li>Lover of light and vanilla
-            <li>Teacher of programming | <a href="https://github.com/smir-ant/reviews/issues">reviews</a>
-            <li>Proud of my work cuz I put my soul into it
-            <li>Higher technical and musical education
-            <li><a href="https://github.com/smir-ant">Github</a> | <span title="i@smir-ant.ru" id="e">Email</span> | <a
-                    href="https://www.codewars.com/users/smir-ant">Codewars</a>
-        </ul>
-
-        <code>ls skills</code>
-        <p>Rust &nbsp; Golang &nbsp; Python &nbsp; Podman &nbsp; Linux &nbsp; Thinking :)</p>
-
-        <code>cat credo</code>
-        <ol>
-            <li>zero node & npm
-            <li>each kb is important
-            <li>as few layers as possible
-            <li>extreme performance in everything:<br>custom allocator & hasher & oci-runtime, less rtt etc.
-        </ol>
-
-        <code>ls -l projects</code>
-        <ul>
-            <li><a href="https://crates.io/crates/bsql">bsql</a> — compile-time safe SQL for Rust
-            <li>cours <span class="w">[in progress]</span> — interactive programming courses
-            <li><a href="https://smir-ant.github.io/PgEx/index.html">pgex</a> <span class="w">[frozen]</span> — interactive PostgreSQL trainer
-        </ul>
-    </main>
-    <script>
-        function displayTime() {
-            const options = {
-                timeZone: "Asia/Novosibirsk",
-                hour: "2-digit",
-                minute: "2-digit"
-            };
-            t.textContent = new Date().toLocaleTimeString("ru", options);
-        }
-
-        displayTime();
-        setInterval(displayTime, 6000);
-
-        e.onclick = () => {
-            navigator.clipboard.writeText("i@smir-ant.ru")
-                .then(() => {
-                    e.textContent = "Copied!";
-                    setTimeout(() => e.textContent = "Email", 2000);
-                });
-        };
-    </script>
-    <!-- inspired by https://albinodrought.com/ & https://maxday.dev/ -->
-    <!-- minified via https://go.tacodewolff.nl/minify -->
-</body>
-
-</html>
+<!doctype html>
+<html lang=en>
+<link rel=icon href=favicon.png>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<title>smir-ant</title>
+<!-- the order of tags and css rules is tuned for gzip -->
+<style>
+  body {
+    margin: 7vh max(4%, 50% - 18em);
+    background: light-dark(#fffdf7, #222);
+    border-radius: 8px;
+    padding: 1.5em;
+  }
+  h1 { line-height: 1.2 }
+  dt { font-weight: 700; width: 6.5em; padding: 3px 0 }
+  p { padding: 3px 0 }
+  dd { flex: 1 18em }
+  * { margin: 0 }
+  /* section: name on the left, content on the right; wraps on phones */
+  div { flex-wrap: wrap; border-top: 1px solid #8885; display: flex; padding: 1em 0 }
+  dl { padding-top: 1em }
+  span { font-weight: 400; white-space: nowrap; opacity: .7 }
+  html {
+    font: 1em/1.5 system-ui;
+    background: light-dark(#f7efd6, #181a1b);
+    color: light-dark(#333, #ddd);
+    color-scheme: light dark;
+  }
+  a { color: light-dark(#2f66c0, #85b0fb); text-decoration: none }
+</style>
+<h1>Smirnov Anton <span>(smir-ant)</span></h1>
+<p>RU | <time id=t></time> <span>(UTC+7)</span>
+<dl>
+  <div><dt>whoami<dd>
+    <p>Senior & Architect
+    <p>Lover of light and vanilla
+    <p>Teacher of programming | <a href=https://github.com/smir-ant/reviews/issues>reviews</a>
+    <p>Proud of my work cuz I put my soul into it
+    <p>Higher technical and musical education
+    <p><a href=https://github.com/smir-ant>GitHub</a> | <a href=mailto:smir.ant@mail.ru>smir.ant@mail.ru</a> | <a href=https://www.codewars.com/users/smir-ant>Codewars</a>
+  </div>
+  <div><dt>skills<dd>
+    <p>Rust, Golang, Python, Podman, Linux, Thinking :)
+  </div>
+  <div><dt>credo<dd>
+    <p>zero node & npm
+    <p>each kb is important
+    <p>as few layers as possible
+    <p>extreme performance in everything:<br>custom allocator & hasher & oci-runtime, less rtt etc.
+  </div>
+  <div><dt>projects<dd>
+    <p><a href=https://crates.io/crates/bsql>bsql</a> — compile-time safe SQL for Rust
+    <p>cours — interactive programming courses <span>[in progress]</span>
+    <p><a href=/PgEx/>pgex</a> — interactive PostgreSQL trainer <span>[frozen]</span>
+  </div>
+</dl>
+<script>
+  // Novosibirsk time: UTC + 7 h (252e5 ms)
+  setInterval(f = _ => t.innerText = new Date(Date.now() + 252e5).toJSON().slice(11, 16), 6e3);
+  f()
+</script>
+<!-- inspired by https://albinodrought.com/ & https://maxday.dev/ -->
