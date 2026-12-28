@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang=en>
-<link rel=icon href=favicon.png>
-<meta charset=utf-8>
 <meta name=viewport content="width=device-width">
 <title>smir-ant</title>
-<!-- the order of tags and css rules is tuned for gzip -->
+<!-- charset comes from the server header, the icon is /favicon.ico; rule order is tuned for gzip -->
 <style>
+  html {
+    font: 1em/1.5 system-ui;
+    color: light-dark(#333, #ddd);
+    background: light-dark(#f7efd6, #181a1b);
+    color-scheme: light dark;
+  }
   body {
     margin: 7vh max(4%, 50% - 18em);
     background: light-dark(#fffdf7, #222);
@@ -13,44 +16,32 @@
     padding: 1.5em;
   }
   h1 { line-height: 1.2 }
-  dt { font-weight: 700; width: 6.5em; padding: 3px 0 }
-  p { padding: 3px 0 }
-  dd { flex: 1 18em }
   * { margin: 0 }
+  dt { font-weight: 700; width: 6.5em; padding: 3px 0 }
+  dd { flex: 1 18em }
+  p { padding: 3px 0 }
   /* section: name on the left, content on the right; wraps on phones */
-  div { flex-wrap: wrap; border-top: 1px solid #8885; display: flex; padding: 1em 0 }
+  div { flex-wrap: wrap; display: flex; border-top: 1px solid #8885; padding: 1em 0 }
   dl { padding-top: 1em }
   span { font-weight: 400; white-space: nowrap; opacity: .7 }
-  html {
-    font: 1em/1.5 system-ui;
-    background: light-dark(#f7efd6, #181a1b);
-    color: light-dark(#333, #ddd);
-    color-scheme: light dark;
-  }
-  a { color: light-dark(#2f66c0, #85b0fb); text-decoration: none }
+  a { text-decoration: none }
 </style>
 <h1>Smirnov Anton <span>(smir-ant)</span></h1>
 <p>RU | <time id=t></time> <span>(UTC+7)</span>
 <dl>
   <div><dt>whoami<dd>
-    <p>Senior & Architect
-    <p>Lover of light and vanilla
-    <p>Teacher of programming | <a href=https://github.com/smir-ant/reviews/issues>reviews</a>
-    <p>Proud of my work cuz I put my soul into it
-    <p>Higher technical and musical education
-    <p><a href=https://github.com/smir-ant>GitHub</a> | <a href=mailto:smir.ant@mail.ru>smir.ant@mail.ru</a> | <a href=https://www.codewars.com/users/smir-ant>Codewars</a>
+    <p>Senior & Architect, programming teacher | <a href=//github.com/smir-ant/reviews/issues>reviews</a>
+    <p>Technical and musical education
+    <p><a href=//github.com/smir-ant>GitHub</a> | <a href=mailto:smir.ant@mail.ru>smir.ant@mail.ru</a> | <a href=//www.codewars.com/users/smir-ant>Codewars</a>
   </div>
   <div><dt>skills<dd>
     <p>Rust, Golang, Python, Podman, Linux, Thinking :)
   </div>
   <div><dt>credo<dd>
-    <p>zero node & npm
-    <p>each kb is important
-    <p>as few layers as possible
-    <p>extreme performance in everything:<br>custom allocator & hasher & oci-runtime, less rtt etc.
+    <p>vanilla, light, few layers, fast, with soul
   </div>
   <div><dt>projects<dd>
-    <p><a href=https://crates.io/crates/bsql>bsql</a> — compile-time safe SQL for Rust
+    <p><a href=//crates.io/crates/bsql>bsql</a> — compile-time safe SQL for Rust
     <p>cours — interactive programming courses <span>[in progress]</span>
     <p><a href=/PgEx/>pgex</a> — interactive PostgreSQL trainer <span>[frozen]</span>
   </div>
